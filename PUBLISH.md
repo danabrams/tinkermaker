@@ -1,31 +1,55 @@
-# Publishing a Tinker
+# Tinker 0.1 publishing convention
 
-You can send the HTML file directly. Publishing is optional. It lets someone paste a short prompt into a fresh AI chat without also finding and attaching the file, provided their chat can read public URLs.
+**One file, two links.** Someone who downloads a published Tinker today should be able to remix that same version next year, even after you release an update.
 
-## Two links, no service required
+Publishing is optional. Send the `.html` directly to keep it out of a public repository. If you want a web-enabled assistant to find the source from the prompt alone, [publish with GitHub](docs/publish-with-github.md) or use any host that meets the rules below. You don't need to host a running app.
 
-| Prompt line | What the URL returns |
+## What a published copy carries
+
+Keep the [ordinary offline Tinker](SPEC.md). Put exactly one of each of these `meta` elements directly in its saved `<head>`. **Remix it** reads the two values into the default prompt, so it works even when the file is opened from disk.
+
+| Saved metadata → prompt label | What the URL returns |
 | --- | --- |
-| **How to remix** | A short, versioned guide for the maker and their agent. Reuse the [Tinker guide](REMIX.md) if it fits. |
-| **Source + docs** | The **complete, readable HTML of the exact release**, not a live preview, repository homepage or moving branch. The file includes its behavior, checks, credits, lineage and a short index of public context. |
+| `tinker-guide` → **How to remix** | A short, versioned guide for the maker and their agent. Reuse the [Tinker guide](REMIX.md) if it fits. |
+| `tinker-source` → **Source + docs** | The complete HTML, byte for byte as distributed. No repository page, preview, archive or moving branch. Prefer plain text so a reader sees the code. |
 
-Both links should work over HTTPS without sign-in, browser cookies or expiring tokens. Serve the source as plain text when possible so a reader gets the script and markup, not just the visible page. The app itself never fetches either URL.
+Both URLs must use HTTPS, identify a fixed version and work without sign-in, cookies, credentials, query strings or fragments. The app displays the links; it never fetches them or uploads the file. An assistant that can't read the source should ask for the original HTML before editing, never a records backup. Brainstorming can start without the file.
 
-## Make a release
+### Example: Spokes v0.1.0
 
-1. **Choose what is public.** Start with the saved source, never a running page, records backup, private repository dump or chat transcript. Review the files and their history for personal information and credentials. Confirm the maker wants to publish and has permission to share the material.
-2. **Reserve a new version.** Use a versioned directory or a Git tag you will never move. Give every changed release a new URL, including small fixes. A release number is distinct from the Tinker ID, the convention version and the backup format.
-3. **Set both links in the HTML head.** This actual Spokes release shows the format. Substitute your own source URL; the shared guide can stay.
+These are the two lines in the [released Spokes source](https://raw.githubusercontent.com/danabrams/tinkermaker/v0.1.0/examples/spokes.html). Reuse the guide if it fits. **Replace the source URL for your own app.**
 
-   ```html
-   <meta name="tinker-guide" content="https://raw.githubusercontent.com/danabrams/tinkermaker/v0.1.0/REMIX.md">
-   <meta name="tinker-source" content="https://raw.githubusercontent.com/danabrams/tinkermaker/v0.1.0/examples/spokes.html">
-   ```
+```html
+<meta name="tinker-guide" content="https://raw.githubusercontent.com/danabrams/tinkermaker/v0.1.0/REMIX.md">
+<meta name="tinker-source" content="https://raw.githubusercontent.com/danabrams/tinkermaker/v0.1.0/examples/spokes.html">
+```
 
-4. **Include context in `tinker-spec`.** Under `## Release`, give the version and what changed. Summarize important constraints. Link the public docs, architecture decision records (ADRs) and version history that apply to this exact copy, using absolute versioned URLs. Omit anything private or unavailable. Someone with only the HTML must still be able to remix it.
-5. **Publish the reviewed files.** Any static host will do. If using a Git repository, publish the reviewed files at the reserved tag. Don't push unrelated working history, issue databases, personal exports or drafts.
-6. **Check as a stranger.** Without signing in, open both URLs from the copied prompt. The first should explain how to remix; the second should match the distributed file byte for byte. Check the context links. Try a blank prompt in a fresh chat, then request a change. Open the returned file offline and make sure its next prompt doesn't point back to the parent as its own source.
+Inside the existing `tinker-spec` block, add `## Release` with the version, what changed and any constraints worth keeping. Link the relevant public docs, architecture decision records (ADRs) and version history with absolute, versioned URLs. If there are none, the short note is enough. Don't create extra files just to fill the list.
 
-**For an unpublished edit**, clear the old `tinker-source` and remove the old Release section. Keep a still-applicable guide. If a source is unavailable, the original HTML file is the fallback. Never substitute a different release.
+```markdown
+## Release
+v0.1.0 · First public Spokes. The app is the source; records travel separately
+so someone can remix the journal without seeing the cyclist's history.
+Documentation: https://raw.githubusercontent.com/danabrams/tinkermaker/v0.1.0/SPEC.md
+Decision: https://raw.githubusercontent.com/danabrams/tinkermaker/v0.1.0/docs/adr/0001-release-snapshots.md
+Version record: https://raw.githubusercontent.com/danabrams/tinkermaker/v0.1.0/RELEASES.md
+```
+
+## What changes between copies
+
+| What you do | Identity | Publication |
+| --- | --- | --- |
+| Pass along the unchanged file | Keep the ID, lineage and credits. | Keep both links and the release note. |
+| Update the same app | Keep the ID, lineage and credits. | Give the changed file a new version and source URL. |
+| Start an independent remix | Keep credits, append the parent ID to its lineage and choose a fresh ID. | Publish under your own source URL, or stay unpublished. |
+
+On **any edit**, remove `tinker-source` and the old `## Release` section until you replace them for the new version. Keep a guide that still applies. Never move an old tag or overwrite a published file. Changing a release number alone doesn't change `tinker: "0.1"` or the backup format.
+
+## Before sharing
+
+1. Get the maker's permission. Review the saved source and everything that will become public, including history. Exclude credentials, user records, exports, chat logs and private project files.
+2. Pick a new tag or versioned directory **before** saving the links.
+3. Open the saved file offline. Run its checks and copy the prompt from **Remix it**. Expect the two links, not code, local paths, user data or a claim that a file is attached.
+4. Publish the exact reviewed bytes at the chosen address. Open the copied links signed out. Read the guide, compare the downloaded source with the shared file and check the release references. If anything differs, stop and fix it under a fresh version.
 
 See [the decision](docs/adr/0001-release-snapshots.md) and [release history](RELEASES.md).

@@ -19,9 +19,15 @@ Only open HTML you trust. A Tinker is executable software, not a sandbox or proo
 
 For example, try “Let me mute each instrument without losing its pattern.” The prompt asks for a separate file. The app never uploads anything, and copies neither its code nor your current work into the prompt.
 
-Choose **Review remix links** to check, change or clear the URLs. Copying a prompt does not attach a file. A private remix can stay private: send the HTML directly or [publish a version](PUBLISH.md) when you're ready.
+Choose **Review remix links** to check, change or clear the URLs for this prompt. That does not edit the saved file. Copying a prompt does not attach a file.
 
 The file carries a description of its current behavior, checks, credits and remix notes. Keep the original until you have opened the new copy offline. Try both the change and something that worked before. For a record-keeping tool, export fictional records and restore them in a fresh browser profile before trusting it with your own data.
+
+## Share your Tinker
+
+**Just sending a copy?** Send the `.html` file. No account or public upload required.
+
+**Want someone to remix it with just a prompt?** [Publish with GitHub](docs/publish-with-github.md) using a browser and your own coding assistant. The guide includes a prompt you can copy. The [publishing convention](PUBLISH.md) works on any host: one link teaches the remix, the other returns the exact file they opened.
 
 ## Start from an idea
 

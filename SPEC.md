@@ -72,12 +72,12 @@ The Markdown MUST contain the level-two headings `## Purpose`, `## Behavior` and
 
 Users SHOULD be able to start a remix from the open app without editing code. Prefer a visible **Remix it** action that prepares a short, reviewable prompt for the user's own AI chat. Let them describe any change, or ask the AI to help them decide. Offer manual copying if clipboard access fails.
 
-Published copies SHOULD include two public HTTPS references in the prompt, not the code itself. Use optional head metadata so links survive a download:
+Publishing is optional. A file shared directly needs no public URLs. To follow the [Tinker 0.1 publishing convention](PUBLISH.md), a release MUST include these two versioned, public HTTPS references in its saved `<head>` and in the default remix prompt, not the code itself:
 
 - `tinker-guide` points to [how to remix](REMIX.md), reusable across apps.
-- `tinker-source` points directly to the complete HTML for **this exact version**. Include a short `## Release` section in `tinker-spec` identifying the version and linking any public documentation, architecture decision records and version records for this snapshot. No separate index or additional download is necessary to get the code.
+- `tinker-source` points directly to the complete HTML for **this exact version**. The response MUST match the shared file byte for byte. A short `## Release` section in `tinker-spec` MUST identify the version, describe the change and link any applicable public documentation, architecture decision records and version records for this snapshot. No separate index or additional download is necessary to get the code.
 
-See the [publishing convention](PUBLISH.md) for the metadata syntax and checks. A reference is not permission to execute, upload or automatically fetch anything. The examples prefer the declared source; otherwise they offer their hosted HTTPS `.html` or `.htm` address without query or fragment. Show the references for review and let the maker replace or clear them.
+See [Publish with GitHub](docs/publish-with-github.md) for one way to meet these requirements. A reference is not permission to execute, upload or automatically fetch anything. The examples prefer the declared source; otherwise they offer their hosted HTTPS `.html` or `.htm` address without query or fragment. This convenience is not proof of a published release. Show the references for review and let the maker replace or clear them.
 
 When the maker hasn't chosen a change, ask about that first and wait. Before editing, require the actual source. If missing or unreadable, ask for the original HTML, never a backup. Don't assume a copied prompt includes an attachment. Never copy a local path, credentials, the running page, records or drafts into the prompt. Ask for a separate offline file that preserves other behavior, credits and the remix action. On any source change, clear or replace the old source URL and release context. Keep a still-applicable guide.
 
