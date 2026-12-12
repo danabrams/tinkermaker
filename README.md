@@ -4,7 +4,7 @@ A Tinker is a small app you can send as a file. Open it in a browser, keep your 
 
 ## Try one
 
-Download the actual `.html` file, not a repository preview. Open the saved file in a browser, even offline.
+Download [Spokes or Loop from the release](https://github.com/danabrams/tinkermaker/releases/tag/v0.1.1). Open the saved `.html` file in a browser, even offline. Both examples include the [MIT license](examples/LICENSE). Keep that notice when you share a remix.
 
 - [Spokes](examples/spokes.html) is a bike service journal. Record work on a part and export your log **before closing**. The HTML is the tool, not a backup of your entries.
 - [Loop](examples/loop.html) is an eight-step drum machine. Change the beat and press Play. Your pattern lasts until you close or reload the page.
